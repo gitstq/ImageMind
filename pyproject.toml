@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "imagemind"
+version = "1.0.0"
+description = "Lightweight Local AI Image Intelligence Analysis Engine - Zero-dependency CLI for metadata extraction, content analysis, similarity comparison, batch processing, and format conversion"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "ImageMind Team"}
+]
+keywords = ["image", "analysis", "metadata", "exif", "similarity", "hash", "cli", "batch", "converter"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "Pillow>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+imagemind = "imagemind:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/ImageMind"
+Repository = "https://github.com/gitstq/ImageMind"
+Issues = "https://github.com/gitstq/ImageMind/issues"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
